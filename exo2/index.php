@@ -1,5 +1,5 @@
 <?php
-  $serveurs = [  //declarations
+  $serveurs = [  //declarations (slide 63/64 )
     "api-01"   => ["cpu" => 45, "ram" => 60, "status" => "1"],
     "api-02"   => ["cpu" => 92, "ram" => 78, "status" => "1"],
     "db-prod"  => ["cpu" => 70, "ram" => 95, "status" => "1"],
@@ -25,9 +25,9 @@ $meilleurNom = "";
             <th>Serveur</th><th>CPU%</th><th>RAM%</th><th>Status</th><th>Score</th><th>État</th>
         </tr>
         <?php
-        // Boucle sur chaque serveur (slide )
+        // Boucle sur chaque serveur (slide 69/70/71)
         foreach ($serveurs as $nom => $info) {
-            $cpu = $info["cpu"];
+            $cpu = $info["cpu"];  //affectations slide 50
             $ram = $info["ram"];
 
             // Score = 100 - (cpu+ram)/2
@@ -39,7 +39,7 @@ $meilleurNom = "";
             $statusTexte = ($info["status"] == "1") ? "online" : "offline";
 
             // État 
-            if ($critique) {
+            if ($critique) {  // les conditions  slide 67
                 $etat = "CRITIQUE";
             } elseif ($score >= 50) {
                 $etat = "OK";
@@ -63,7 +63,7 @@ $meilleurNom = "";
                 $meilleurScore = $score;
                 $meilleurNom = $nom;
             }
-
+            //echo slide 25
             echo '<tr class="row" style="background-color:' . $couleur . '">';
             echo '<td class="serveur">' . $nom . '</td>';
             echo '<td class="cpu">' . $cpu . '</td>';
@@ -74,7 +74,7 @@ $meilleurNom = "";
             echo '</tr>';
         }
 
-        $moyenne = $sommeScores / count($serveurs);
+        $moyenne = $sommeScores / count($serveurs);   //les operateurs slide 66
         ?>
     </table>
 
